@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二中身份检测</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        #question {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #333;
+        }
+        #answerInput {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        #checkBtn {
+            padding: 10px 30px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #checkBtn:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>二中身份检测器</h1>
+    <div id="question">在二中点外卖最怕的是什么？</div>
+    <input type="text" id="answerInput" placeholder="请输入你的回答...">
+    <button id="checkBtn">检测身份</button>
+    <div id="result"></div>
+
+    <script>
+        // 获取页面元素
+        const checkBtn = document.getElementById('checkBtn');
+        const answerInput = document.getElementById('answerInput');
+        const result = document.getElementById('result');
+
+        // 检测关键词
+        const keywords = ['偷', '飞', '拿', '顺'];
+
+        checkBtn.addEventListener('click', function() {
+            // 获取输入的回答
+            const answer = answerInput.value.trim();
+            if (!answer) {
+                result.textContent = '请输入你的回答！';
+                result.style.color = '#ff0000';
+                return;
+            }
+
+            // 判断是否包含关键词
+            const isStudent = keywords.some(keyword => answer.includes(keyword));
+            if (isStudent) {
+                result.textContent = '鉴定通过！你是二中学生！';
+                result.style.color = '#4CAF50';
+            } else {
+                result.textContent = '鉴定失败！你不是二中学生！';
+                result.style.color = '#ff0000';
+            }
+        });
+    </script>
+</body>
+</html>
